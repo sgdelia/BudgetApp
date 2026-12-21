@@ -17,7 +17,7 @@ def test_importAndClean():
     for col in expected_columns:
         assert col in result.columns, f"Missing column: {col}"
 
-def test_categorize():
+def test_categorize(capsys):
     # Create a sample DataFrame
     data = {
         "Date": ["2024-01-01", "2024-01-02", "2024-01-03"],
@@ -27,14 +27,9 @@ def test_categorize():
     }
     df = pd.DataFrame(data)
     
-    # Call the function
     categorize(df)
-    
-    # Check if the output is as expected (sum by category)
-    expected_sum = {"CAT1": 400, "CAT2": 200}
-    actual_sum = df.groupby("Category")["Amount"].sum().to_dict()
-    
-    assert actual_sum == expected_sum, f"Expected {expected_sum}, but got {actual_sum}"
+    output = capsys.readouterr().out
+    assert "400" in output and "200" in output
 
 def test_excelFormatting():
     # Create a sample DataFrame
