@@ -23,7 +23,7 @@ def test_categorize():
         "Date": ["2024-01-01", "2024-01-02", "2024-01-03"],
         "Amount": [100, 200, 300],
         "Description": ["Desc1", "Desc2", "Desc3"],
-        "Category": ["Cat1", "Cat2", "Cat1"]
+        "Category": ["CAT1", "CAT2", "CAT1"]
     }
     df = pd.DataFrame(data)
     
@@ -31,7 +31,7 @@ def test_categorize():
     categorize(df)
     
     # Check if the output is as expected (sum by category)
-    expected_sum = {"Cat1": 400, "Cat2": 200}
+    expected_sum = {"CAT1": 400, "CAT2": 200}
     actual_sum = df.groupby("Category")["Amount"].sum().to_dict()
     
     assert actual_sum == expected_sum, f"Expected {expected_sum}, but got {actual_sum}"
@@ -42,7 +42,7 @@ def test_excelFormatting():
         "Date": ["2024-01-01", "2024-01-02", "2024-01-03"],
         "Amount": [100, 200, 300],
         "Description": ["Desc1", "Desc2", "Desc3"],
-        "Category": ["Cat1", "Cat2", "Cat1"]
+        "Category": ["CAT1", "CAT2", "CAT1"]
     }
     df = pd.DataFrame(data)
     
