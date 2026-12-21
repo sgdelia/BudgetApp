@@ -48,7 +48,7 @@ def categorize(workingData):
     print(sumEachCategory)
 
 def excelFormatting(workingData):   
-    sorted = workingData.groupby(workingData["Category"].str.upper())
+    sorted = workingData.groupby(workingData["Category"].str.upper(), sort=False)
     formsAndGroups = list()
     sortedList = list(sorted)
     for group in sortedList:
@@ -56,7 +56,7 @@ def excelFormatting(workingData):
         for value in list(group[1]["Amount"]):
             formula = formula + str(value) + "+"
         formula = formula.removesuffix("+") 
-        dictOfVals = dict(Formula=formula, Category=group[0])  
+        dictOfVals = dict(Formula=formula, Category=group[1]["Category"].iloc[0])
         formsAndGroups.append(dictOfVals)
     framed = pd.DataFrame(formsAndGroups)
     return framed

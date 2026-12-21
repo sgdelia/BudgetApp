@@ -54,8 +54,8 @@ def test_excelFormatting():
     assert isinstance(result, pd.DataFrame)
     assert set(result.columns) == {"Formula", "Category"}
 
-    cat1_row = result[result["Category"] == "Cat1"].iloc[0]
+    cat1_row = result[result["Category"] == "CAT1"].iloc[0]
     assert cat1_row["Formula"] == "=100+300"
 
-    cat2_row = result[result["Category"] == "Cat2"].iloc[0]
+    cat2_row = result[result["Category"] == "CAT2"].iloc[0]
     assert cat2_row["Formula"] == "=200"
